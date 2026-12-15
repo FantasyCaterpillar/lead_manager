@@ -1,6 +1,7 @@
 import sqlite3
 import csv
 from datetime import date, timedelta
+from mailer import *
 
 #db functions
 
@@ -38,6 +39,15 @@ def out_of_date(cursor):
     return due_leads
 
 
+def out_of_date_notification(cursor):
+    due_leads = out_of_date(cursor)
+
+    if len(due_leads) > 0:
+        follow_up_remainder(due_leads)
+
+    else:
+        print('All leads are up to date')
+        
 # add row
 def add_entry(element,date,days_due,cursor):  #as entry add input from user
     cursor.execute("""
@@ -123,7 +133,7 @@ def new_query(input_data,cursor):
     if (input_data[1] == 'edit' and input_data[2] == 'days'):
         edit_days(input_data[3],input_data[4],cursor)
 
-    ## remore column/row
+    ## remove column/row
     if (input_data[1] == 'del' and input_data[2] == 'col'):
         remove_column(input_data[3],cursor)
 
@@ -132,6 +142,9 @@ def new_query(input_data,cursor):
 
     if (input_data[1] == 'due'):
         return out_of_date(cursor)
+
+    if (input_data[1] == 'mail'):
+        return out_of_date_notification(cursor)
 
     if (input_data[1] == 'import'):
         return import_csv(input_data[2], cursor)

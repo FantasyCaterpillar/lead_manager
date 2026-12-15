@@ -1,0 +1,18 @@
+# Environment variables and secrets
+.env
+tmp/
+
+# Python bytecode and cache
+__pycache__/
+*.pyc
+
+# Local SQLite databases (if you don't want test data tracked)
+*.db
+*.sqlite3
+
+# Virtual environment (if you use one locally)
+venv/
+.venv/
+
+# Operating system files
+.DS_Store
