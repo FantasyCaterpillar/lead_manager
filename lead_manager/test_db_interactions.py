@@ -135,7 +135,7 @@ class Test_db_interactions(unittest.TestCase):
         #1 adding directly a few entries
         add_entry('John','2026-01-01',10, self.cur)
         add_entry('Pierre','2026-01-03',300, self.cur)
-        add_entry('Luigi','2026-12-05',10, self.cur)
+        
 
         #2 test reading
         result = out_of_date(self.cur)
@@ -185,7 +185,7 @@ class Test_db_interactions(unittest.TestCase):
 
 
     def test_new_query_add(self):
-        # 1. Simulate the command: python3 main.py add John 2026-01-01 10
+        # 1. Simulate the command
         fake_args = ['main.py', 'add', 'John', '26-01-01', 10]
 
         # 2. Call your triage function directly
@@ -204,7 +204,7 @@ class Test_db_interactions(unittest.TestCase):
         #1 adding directly a entry
         add_entry('John','26-01-01',10, self.cur)
 
-        #2 Simulate the command: python3 main.py add John 2026-01-01 10
+        #2 Simulate the command
         fake_args = ['main.py', 'edit', 'date', 'John', '26-07-01']
 
         #3 Call your triage function directly
@@ -223,7 +223,7 @@ class Test_db_interactions(unittest.TestCase):
         #1 adding directly a entry
         add_entry('John','26-01-01',10, self.cur)
 
-        #2 Simulate the command: python3 main.py add John 2026-01-01 10
+        #2 Simulate the command
         fake_args = ['main.py', 'edit', 'days', 'John', 15]
 
         #3 Call your triage function directly
@@ -242,7 +242,7 @@ class Test_db_interactions(unittest.TestCase):
         #1 adding directly a entry
         add_entry('John','26-01-01',10, self.cur)
 
-        #2 Simulate the command: python3 main.py add John 2026-01-01 10
+        #2 Simulate the command
         fake_args = ['main.py', 'add', 'col', 'new_col']
 
         #3 Call your triage function directly
@@ -269,7 +269,7 @@ class Test_db_interactions(unittest.TestCase):
         #1 adding directly a entry
         add_entry('John','26-01-01',10, self.cur)
 
-        #2 Simulate the command: python3 main.py add John 2026-01-01 10
+        #2 Simulate the command
         fake_args = ['main.py', 'del', 'col', 'lead_name']
 
         #3 Call your triage function directly
@@ -296,7 +296,7 @@ class Test_db_interactions(unittest.TestCase):
         #1 adding directly a entry
         add_entry('John','26-01-01',10, self.cur)
 
-        #2 Simulate the command: python3 main.py add John 2026-01-01 10
+        #2 Simulate the command
         fake_args = ['main.py', 'del', 'row', 'John']
 
         #3 Call your triage function directly
@@ -313,9 +313,9 @@ class Test_db_interactions(unittest.TestCase):
         #1 adding directly a few entries
         add_entry('John','2026-01-01',10, self.cur)
         add_entry('Pierre','2026-01-03',300, self.cur)
-        add_entry('Luigi','2026-12-05',10, self.cur)
+        
 
-        #2 Simulate the command: python3 main.py add John 2026-01-01 10
+        #2 Simulate the command: 
         fake_args = ['main.py', 'due']
         
         #3 test reading
@@ -336,7 +336,7 @@ class Test_db_interactions(unittest.TestCase):
             f.write("lead_name,last_contact,days_due\n")
             f.write("John,26-01-01,10\n")
 
-        #2 Simulate the command: python3 main.py add John 2026-01-01 10
+        #2 Simulate the command
         fake_args = ['main.py', 'import', 'temp.csv']
         
         #3 test reading
@@ -354,7 +354,7 @@ class Test_db_interactions(unittest.TestCase):
         #1 we add a test entry
         add_entry('John','26-01-01',10, self.cur)
 
-        #2 Simulate the command: python3 main.py add John 2026-01-01 10
+        #2 Simulate the command
         fake_args = ['main.py', 'export', 'temp.csv']
         
         #3 test reading

@@ -9,7 +9,7 @@ def follow_up_remainder(due_leads):
 
     # we take the api key and notification email from .env
     RESEND_API_KEY = os.getenv('RESEND_API_KEY')
-    NOTIFICATION_EMAIL = os.getenv('NOTIFICATION_EMAIL')
+    SENDER_EMAIL = os.getenv('SENDER_EMAIL')
     RECEIVER_EMAIL = os.getenv('RECEIVER_EMAIL')
 
     resend.api_key = RESEND_API_KEY
@@ -32,7 +32,7 @@ def follow_up_remainder(due_leads):
     # we process the out of date leads for the email body
 
     result = resend.Emails.send({
-        "from": NOTIFICATION_EMAIL,
+        "from": SENDER_EMAIL,
         "to": RECEIVER_EMAIL,
         "subject": f"Leads due on the {today_date}",
         "html": f"""<p>Hey there :),\n
